@@ -1,0 +1,92 @@
+{
+  "source": "Devicon",
+  "repository": "https://github.com/devicons/devicon",
+  "revision": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6",
+  "modifications": "SVG logos placed on rounded white tiles; original logo artwork retained.",
+  "logos": [
+    {
+      "name": "react",
+      "label": "React",
+      "sourcePath": "icons/react/react-original.svg",
+      "url": "https://cdn.jsdelivr.net/gh/devicons/devicon@32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/react/react-original.svg"
+    },
+    {
+      "name": "typescript",
+      "label": "TypeScript",
+      "sourcePath": "icons/typescript/typescript-original.svg",
+      "url": "https://cdn.jsdelivr.net/gh/devicons/devicon@32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/typescript/typescript-original.svg"
+    },
+    {
+      "name": "javascript",
+      "label": "JavaScript",
+      "sourcePath": "icons/javascript/javascript-original.svg",
+      "url": "https://cdn.jsdelivr.net/gh/devicons/devicon@32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/javascript/javascript-original.svg"
+    },
+    {
+      "name": "html5",
+      "label": "HTML5",
+      "sourcePath": "icons/html5/html5-original.svg",
+      "url": "https://cdn.jsdelivr.net/gh/devicons/devicon@32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/html5/html5-original.svg"
+    },
+    {
+      "name": "css3",
+      "label": "CSS3",
+      "sourcePath": "icons/css3/css3-original.svg",
+      "url": "https://cdn.jsdelivr.net/gh/devicons/devicon@32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/css3/css3-original.svg"
+    },
+    {
+      "name": "tailwindcss",
+      "label": "Tailwind CSS",
+      "sourcePath": "icons/tailwindcss/tailwindcss-original.svg",
+      "url": "https://cdn.jsdelivr.net/gh/devicons/devicon@32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/tailwindcss/tailwindcss-original.svg"
+    },
+    {
+      "name": "nodejs",
+      "label": "Node.js",
+      "sourcePath": "icons/nodejs/nodejs-original.svg",
+      "url": "https://cdn.jsdelivr.net/gh/devicons/devicon@32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/nodejs/nodejs-original.svg"
+    },
+    {
+      "name": "express",
+      "label": "Express",
+      "sourcePath": "icons/express/express-original.svg",
+      "url": "https://cdn.jsdelivr.net/gh/devicons/devicon@32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/express/express-original.svg"
+    },
+    {
+      "name": "python",
+      "label": "Python",
+      "sourcePath": "icons/python/python-original.svg",
+      "url": "https://cdn.jsdelivr.net/gh/devicons/devicon@32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/python/python-original.svg"
+    },
+    {
+      "name": "fastapi",
+      "label": "FastAPI",
+      "sourcePath": "icons/fastapi/fastapi-original.svg",
+      "url": "https://cdn.jsdelivr.net/gh/devicons/devicon@32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/fastapi/fastapi-original.svg"
+    },
+    {
+      "name": "sqlite",
+      "label": "SQLite",
+      "sourcePath": "icons/sqlite/sqlite-original.svg",
+      "url": "https://cdn.jsdelivr.net/gh/devicons/devicon@32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/sqlite/sqlite-original.svg"
+    },
+    {
+      "name": "git",
+      "label": "Git",
+      "sourcePath": "icons/git/git-original.svg",
+      "url": "https://cdn.jsdelivr.net/gh/devicons/devicon@32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/git/git-original.svg"
+    },
+    {
+      "name": "github",
+      "label": "GitHub",
+      "sourcePath": "icons/github/github-original.svg",
+      "url": "https://cdn.jsdelivr.net/gh/devicons/devicon@32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/github/github-original.svg"
+    },
+    {
+      "name": "vitejs",
+      "label": "Vite",
+      "sourcePath": "icons/vitejs/vitejs-original.svg",
+      "url": "https://cdn.jsdelivr.net/gh/devicons/devicon@32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/vitejs/vitejs-original.svg"
+    }
+  ]
+}
