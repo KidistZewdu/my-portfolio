@@ -1,0 +1,46 @@
+{
+  "profile": {
+    "headline": "Full-stack developer & software engineering student",
+    "intro": "Building thoughtful digital experiences, with curiosity at the core.",
+    "about": "I am a software engineering student and full-stack developer interested in creating useful, human-centered applications. I enjoy bringing ideas to life across the stack and exploring how AI can make software more helpful.",
+    "direction": "I am interested in penetration testing, red teaming, and web application security. As I continue learning, I aspire to become a software architect and design systems that are reliable, secure, and purposeful."
+  },
+  "skills": [
+    "React",
+    "TypeScript",
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "Tailwind CSS",
+    "Node.js",
+    "Express",
+    "Python",
+    "FastAPI",
+    "SQLite",
+    "Git",
+    "GitHub",
+    "Vite"
+  ],
+  "projects": [
+    {
+      "name": "SkillGraph",
+      "category": "CAREER DEVELOPMENT",
+      "description": "A career development application with skills assessment, résumé import, rule-based skill matching, gap analysis, roadmaps, and project tracking."
+    },
+    {
+      "name": "LogShield",
+      "category": "SECURITY ANALYTICS",
+      "description": "A security analytics application with log imports, events, explainable rule-based findings, review notes, saved datasets, and CSV reports."
+    },
+    {
+      "name": "GetLeads",
+      "category": "AI-INTEGRATED APPLICATION",
+      "description": "An AI-integrated application that helps product or service owners discover relevant prospective customers using information from their website or résumé."
+    },
+    {
+      "name": "UnifiedCare",
+      "category": "AI-INTEGRATED APPLICATION",
+      "description": "A healthcare workflow prototype with patient records, referrals, pharmacy and reporting workflows, optional AI assistance, and unverified national-ID references."
+    }
+  ]
+}
