@@ -8,3 +8,7 @@ data/
 
 *.log
 test-runtime/
+
+.env.*
+!.env.example
+.vercel/

@@ -1,20 +1,22 @@
+import 'dotenv/config';
 import bcrypt from 'bcryptjs';
-import { db, rows, save } from './db';
-import { readHiddenPassword } from './readHiddenPassword';
+import {openStorage} from './db';
+import {readHiddenPassword} from './readHiddenPassword';
 
-if (rows('SELECT id FROM owner').length) {
-  console.error('An owner account already exists. Sign in and use the Password tab to change its password.');
-  process.exit(1);
-}
+let database: Awaited<ReturnType<typeof openStorage>> | undefined;
 try {
+  if (process.argv.includes('--hosted') && !process.env.DATABASE_URL) throw new Error('Set the private DATABASE_URL in .env before running hosted setup.');
+  database = await openStorage();
+  if (await database.owner()) throw new Error('An owner account already exists. Sign in and use the Password tab to change its password.');
+  console.log(process.env.DATABASE_URL ? 'Creating the owner in the configured hosted database.' : 'Creating the owner in the local SQLite database.');
   const password = await readHiddenPassword('Choose an owner password (at least 12 characters; input is hidden): ');
   if (password.length < 12 || password.length > 200) throw new Error('Password must be 12 to 200 characters.');
   const confirmation = await readHiddenPassword('Confirm your owner password (input is hidden): ');
   if (password !== confirmation) throw new Error('Passwords do not match. Run setup again.');
-  db.run('INSERT INTO owner VALUES (1,?)', [await bcrypt.hash(password,12)]);
-  save();
-  console.log('Owner account created. If the development server is already running, restart it before signing in.');
+  if (!await database.createOwner(await bcrypt.hash(password, 12))) throw new Error('An owner account already exists.');
+  console.log('Owner account created. Sign in at /dashboard. Restart a running local server before signing in.');
 } catch (error) {
-  console.error(error instanceof Error ? error.message : 'Setup was cancelled.');
+  if (error instanceof Error && /owner|Password|password|cancelled|Set the private DATABASE_URL/i.test(error.message) && !/connection|authentication/i.test(error.message)) console.error(error.message);
+  else console.error('Could not complete setup. Check your private database settings and connection, then try again.');
   process.exitCode = 1;
-}
+} finally { await database?.close(); }

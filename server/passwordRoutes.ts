@@ -1,39 +1,24 @@
-import type { Express, RequestHandler } from 'express';
-import type { MemoryStore } from 'express-session';
+import type {Express, RequestHandler} from 'express';
 import bcrypt from 'bcryptjs';
-import { z } from 'zod';
-import { db, rows, save } from './db';
+import {z} from 'zod';
+import type {PortfolioStore} from './db';
 
-const passwordChange = z.object({
-  currentPassword: z.string().min(1).max(200),
-  newPassword: z.string().min(12).max(200),
-});
+const passwordChange = z.object({currentPassword: z.string().min(1).max(200), newPassword: z.string().min(12).max(200)});
 
-export function registerPasswordRoute(app: Express, sessions: MemoryStore, auth: RequestHandler) {
-  app.post('/api/password', auth, async (req, res) => {
+export function registerPasswordRoute(app: Express, database: PortfolioStore, auth: RequestHandler, limit: RequestHandler, production: boolean) {
+  app.post('/api/password', auth, limit, async (req, res, next) => {
     const parsed = passwordChange.safeParse(req.body);
-    if (!parsed.success) return res.status(400).json({error:'Enter your current password and a new password of 12 to 200 characters.'});
+    if (!parsed.success) return res.status(400).json({error: 'Enter your current password and a new password of 12 to 200 characters.'});
     try {
-      const owner = rows('SELECT password FROM owner WHERE id=1')[0];
-      if (!owner || !await bcrypt.compare(parsed.data.currentPassword, owner.password)) {
-        return res.status(401).json({error:'The current password is incorrect.'});
-      }
-      if (await bcrypt.compare(parsed.data.newPassword, owner.password)) {
-        return res.status(400).json({error:'Choose a different new password.'});
-      }
-      const passwordHash = await bcrypt.hash(parsed.data.newPassword, 12);
-      db.run('UPDATE owner SET password=? WHERE id=1', [passwordHash]);
-      save();
-      req.session.destroy(error => {
-        if (error) return res.status(500).json({error:'Password changed. Please restart the server before signing in again.'});
-        sessions.clear(error => {
-          if (error) return res.status(500).json({error:'Password changed. Please restart the server before signing in again.'});
-          res.clearCookie('connect.sid');
-          res.json({ok:true});
-        });
-      });
-    } catch {
-      res.status(500).json({error:'Could not change the password. Please try again.'});
-    }
+      const owner = await database.owner();
+      if (!owner || !await bcrypt.compare(parsed.data.currentPassword, owner.password)) return res.status(401).json({error: 'The current password is incorrect.'});
+      if (await bcrypt.compare(parsed.data.newPassword, owner.password)) return res.status(400).json({error: 'Choose a different new password.'});
+      const password = await bcrypt.hash(parsed.data.newPassword, 12);
+      if (!await database.changePassword(password, owner.password, owner.session_version)) return res.status(409).json({error: 'Your password was already changed. Please sign in again.'});
+      // The database version invalidates every session, including other instances.
+      await new Promise<void>((resolve, reject) => req.session.destroy(error => error ? reject(error) : resolve()));
+      res.clearCookie('connect.sid', {path: '/', httpOnly: true, sameSite: 'strict', secure: production});
+      res.json({ok: true});
+    } catch (error) { next(error); }
   });
 }

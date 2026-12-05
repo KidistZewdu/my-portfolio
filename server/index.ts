@@ -1,16 +1,6 @@
-import { registerPasswordRoute } from './passwordRoutes';
-import 'dotenv/config'; import express from 'express'; import session from 'express-session'; import bcrypt from 'bcryptjs'; import {z} from 'zod'; import {db,rows,save} from './db';
-const secret=process.env.SESSION_SECRET; if(!secret || secret.length<32 || secret.startsWith('replace-with')) throw new Error('Set a unique SESSION_SECRET of at least 32 characters in .env');
-const app=express(); app.disable('x-powered-by'); app.use(express.json({limit:'100kb'})); app.use((req,res,next)=>{if(!['GET','HEAD'].includes(req.method)){const origin=req.get('origin'); if(origin && !['http://localhost:5175','http://127.0.0.1:5175','http://localhost:3002','http://127.0.0.1:3002'].includes(origin)) return res.status(403).json({error:'Invalid origin'});} next()});
-const ownerSessions=new session.MemoryStore();
-app.use(session({secret,store:ownerSessions,resave:false,saveUninitialized:false,cookie:{httpOnly:true,sameSite:'strict',secure:false,maxAge:1000*60*60*8}}));
-const content=()=>{const c=rows('SELECT profile,skills,projects FROM content WHERE id=1')[0];return {profile:JSON.parse(c.profile),skills:JSON.parse(c.skills),projects:JSON.parse(c.projects)}};
-const text=z.string().trim().min(1).max(2000); const schema=z.object({profile:z.object({headline:text,intro:text,about:text,direction:text}),skills:z.array(z.string().trim().min(1).max(60)).max(50),projects:z.array(z.object({name:z.string().trim().min(1).max(100),category:z.string().trim().min(1).max(100),description:text})).max(30)});
-const auth=(req:express.Request,res:express.Response,next:express.NextFunction)=>{if(!(req.session as any).owner)return res.status(401).json({error:'Please sign in'});next()};
-registerPasswordRoute(app,ownerSessions,auth);
-app.get('/api/content',(_req,res)=>res.json(content())); app.get('/api/session',(req,res)=>res.json({authenticated:!!(req.session as any).owner,setup:rows('SELECT id FROM owner').length>0}));
-let attempts:number[]=[]; app.post('/api/login',async(req,res)=>{attempts=attempts.filter(t=>Date.now()-t<15*60*1000); if(attempts.length>=10)return res.status(429).json({error:'Too many attempts. Try again later.'}); attempts.push(Date.now()); const owner=rows('SELECT password FROM owner')[0]; if(typeof req.body.password!=='string'||req.body.password.length>200||!owner||!await bcrypt.compare(req.body.password,owner.password))return res.status(401).json({error:'Invalid password'}); req.session.regenerate(err=>{if(err)return res.status(500).json({error:'Session error'}); (req.session as any).owner=true; req.session.save(e=>e?res.status(500).json({error:'Session error'}):res.json({ok:true}))})});
-app.post('/api/logout',auth,(req,res)=>req.session.destroy(()=>{res.clearCookie('connect.sid');res.json({ok:true})}));
-app.put('/api/content',auth,(req,res)=>{const v=schema.safeParse(req.body);if(!v.success)return res.status(400).json({error:'Please complete every field and check its length.'});db.run('UPDATE content SET profile=?,skills=?,projects=? WHERE id=1',[JSON.stringify(v.data.profile),JSON.stringify(v.data.skills),JSON.stringify(v.data.projects)]);save();res.json({ok:true})});
-app.post('/api/messages',(req,res)=>{const v=z.object({name:z.string().trim().min(1).max(100),email:z.string().trim().email().max(254),message:z.string().trim().min(1).max(5000)}).safeParse(req.body);if(!v.success)return res.status(400).json({error:'Please provide a name, valid email, and message.'});db.run('INSERT INTO messages (name,email,message) VALUES (?,?,?)',[v.data.name,v.data.email,v.data.message]);save();res.status(201).json({ok:true})});
-app.get('/api/messages',auth,(_req,res)=>res.json(rows('SELECT * FROM messages ORDER BY id DESC'))); app.listen(Number(process.env.PORT)||3002,'127.0.0.1',()=>console.log('API running on http://127.0.0.1:3002'));
+import 'dotenv/config';
+import {getApplication} from './app';
+
+const app = await getApplication();
+const port = Number(process.env.PORT) || 3002;
+app.listen(port, '127.0.0.1', () => console.log(`API running on http://127.0.0.1:${port}`));
