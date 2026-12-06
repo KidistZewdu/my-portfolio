@@ -3,9 +3,9 @@ import session from 'express-session';
 import bcrypt from 'bcryptjs';
 import {createHmac} from 'node:crypto';
 import {z} from 'zod';
-import {openStorage, type PortfolioStore} from './db';
-import {DatabaseSessions} from './sessionStore';
-import {registerPasswordRoute} from './passwordRoutes';
+import {openStorage, type PortfolioStore} from './db.js';
+import {DatabaseSessions} from './sessionStore.js';
+import {registerPasswordRoute} from './passwordRoutes.js';
 
 declare module 'express-session' { interface SessionData { ownerVersion?: number; } }
 

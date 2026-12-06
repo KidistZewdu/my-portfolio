@@ -1,5 +1,5 @@
 import 'dotenv/config';
-import {getApplication} from './app';
+import {getApplication} from './app.js';
 
 const app = await getApplication();
 const port = Number(process.env.PORT) || 3002;

@@ -1,7 +1,7 @@
 import type {Express, RequestHandler} from 'express';
 import bcrypt from 'bcryptjs';
 import {z} from 'zod';
-import type {PortfolioStore} from './db';
+import type {PortfolioStore} from './db.js';
 
 const passwordChange = z.object({currentPassword: z.string().min(1).max(200), newPassword: z.string().min(12).max(200)});
 

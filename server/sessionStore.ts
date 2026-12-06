@@ -1,5 +1,5 @@
 import session from 'express-session';
-import type {PortfolioStore} from './db';
+import type {PortfolioStore} from './db.js';
 
 export class DatabaseSessions extends session.Store {
   constructor(private database: PortfolioStore) { super(); }

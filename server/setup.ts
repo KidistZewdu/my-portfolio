@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import bcrypt from 'bcryptjs';
-import {openStorage} from './db';
-import {readHiddenPassword} from './readHiddenPassword';
+import {openStorage} from './db.js';
+import {readHiddenPassword} from './readHiddenPassword.js';
 
 let database: Awaited<ReturnType<typeof openStorage>> | undefined;
 try {
